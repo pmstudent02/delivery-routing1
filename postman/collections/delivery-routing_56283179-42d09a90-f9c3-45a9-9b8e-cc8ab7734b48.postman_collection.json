@@ -1,0 +1,182 @@
+{
+  "info": {
+    "_postman_id": "42d09a90-f9c3-45a9-9b8e-cc8ab7734b48",
+    "name": "delivery-routing",
+    "description": "Meridian delivery routing (acquired 'Logistics-Acme' service). PROBLEM STATE: NO tests in Postman and NO OpenAPI spec (spec lives only in a wiki - provided as a separate doc in the packet). No monitoring. Lab goal: bring under management - add a spec, add tests, establish ownership in the Catalog.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Plan route",
+      "id": "2b47b050-d650-4c53-88f3-fd6d4960f2dc",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dc\": \"DC-03\",\n  \"stops\": 18\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/routes/plan",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "routes",
+            "plan"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "123c05fa-d9dc-483b-b57a-29e63b8b8d9a",
+          "name": "200 - plan",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"routeId\": \"R-77\",\n  \"eta\": \"14:20\",\n  \"legs\": 18\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get route",
+      "id": "82716728-1037-40fc-8470-e3f029cd9415",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/routes/R-77",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "routes",
+            "R-77"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "1fdcb6a8-2239-4d64-9bbd-17e73397e9ae",
+          "name": "200 - route",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"routeId\": \"R-77\",\n  \"status\": \"in_progress\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Driver assignments",
+      "id": "088533a2-9165-4c10-b63b-6c151bc4ad35",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/drivers/assignments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "drivers",
+            "assignments"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "cfeb2e27-d2e9-44ea-bd21-530f9d597f1d",
+          "name": "200 - assigns",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"assignments\": [\n    {\n      \"driver\": \"D-9\",\n      \"route\": \"R-77\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "{{baseUrl}}"
+    }
+  ]
+}

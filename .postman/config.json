@@ -1,0 +1,16 @@
+{
+  "workspace": {
+    "id": "05adb722-aeeb-4b10-97df-608e8307b6ae"
+  },
+  "entities": {
+    "collections": [
+      "../postman/collections/delivery-routing_56283179-42d09a90-f9c3-45a9-9b8e-cc8ab7734b48.postman_collection.json"
+    ],
+    "environments": [
+      "../postman/environments/Meridian - delivery-routing_56283179-69e0a2a7-069d-4184-94e9-d5f183d3d71e.postman_environment.json"
+    ],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}
